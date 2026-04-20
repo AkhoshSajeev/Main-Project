@@ -1,0 +1,78 @@
+<!-- ================= SAVED IDEAS ================= -->
+<div class="mb-5">
+  <h4 class="text-secondary mb-3">
+    ⭐ Saved Ideas
+    <span class="badge bg-warning text-dark ms-2">Bookmarked</span>
+  </h4>
+
+  {% if ideas %}
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+
+    {% for idea in ideas %}
+    <div class="col">
+      <div class="card border-warning shadow-sm h-100">
+
+        <div class="card-body d-flex flex-column">
+
+          <!-- TITLE + CREATOR -->
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h5 class="card-title text-warning fw-semibold mb-0">
+              {{ idea.title }}
+            </h5>
+
+            <span class="text-muted small text-nowrap">
+              by
+              <a href="{{ url_for('creator_profile', creator_id=idea.creator_id) }}"
+                 class="text-decoration-none fw-semibold">
+                {{ idea.creator.username }}
+              </a>
+            </span>
+          </div>
+
+          <!-- DESCRIPTION -->
+          <p class="card-text text-muted small flex-grow-1">
+            {{ idea.description }}
+          </p>
+
+          <!-- ACTION BUTTONS -->
+          <div class="mt-auto">
+            <div class="d-grid gap-2">
+
+              <!-- CHAT + VIEW -->
+              <div class="d-flex gap-2">
+                <a href="{{ url_for('chat', user_id=idea.creator_id) }}"
+                   class="btn btn-outline-success flex-fill">
+                  Chat
+                </a>
+
+                <a href="{{ url_for('creator_profile', creator_id=idea.creator_id) }}"
+                   class="btn btn-outline-info flex-fill">
+                  View Creator
+                </a>
+              </div>
+
+              <!-- REMOVE BOOKMARK -->
+              <a href="{{ url_for('unsave_idea', idea_id=idea.id) }}"
+                 class="btn btn-outline-danger">
+                Remove Bookmark
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    {% endfor %}
+
+  </div>
+
+  {% else %}
+
+  <p class="text-muted fst-italic">
+    You have not saved any ideas yet.
+  </p>
+
+  {% endif %}
+</div>
